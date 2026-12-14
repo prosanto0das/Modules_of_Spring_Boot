@@ -11,9 +11,7 @@ public class StudentRepository {
 
     @PersistenceContext
     private EntityManager entityManager;
-    public StudentRepository(EntityManager entityManager) {
-        this.entityManager = entityManager;
-    }
+
 
 
 
