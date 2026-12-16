@@ -21,6 +21,7 @@ public class StudentService {
     public void createStudent(Student student, Long id) {
         Department department = departmentRepository.getDepartmentById(id);
         student.setDepartment(department);
+        department.getStudents().add(student);
         studentRepository.save(student);
     }
 
@@ -28,6 +29,7 @@ public class StudentService {
     public void createStudent(Student student, String name) {
         Department department = new Department();
         department.setName(name);
+        department.getStudents().add(student);
         departmentRepository.save(department);
 
         student.setDepartment(department);
